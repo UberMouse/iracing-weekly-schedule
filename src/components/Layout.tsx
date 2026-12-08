@@ -17,7 +17,7 @@ export default function Layout() {
     <div className="min-h-screen">
       {/* Signature top accent line */}
       <div className="h-0.5 bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent" />
-      <nav className="sticky top-0 z-40 bg-[var(--color-surface)]/80 backdrop-blur-xl border-b border-[var(--color-border)]">
+      <nav data-sticky-chrome className="sticky top-0 z-40 bg-[var(--color-surface)]/80 backdrop-blur-xl border-b border-[var(--color-border)]">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center gap-3 sm:gap-8">
           <span className="font-display text-sm sm:text-lg font-bold uppercase tracking-wider sm:tracking-widest text-[var(--color-text-primary)] shrink-0">
             iRacing Planner

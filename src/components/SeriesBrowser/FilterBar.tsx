@@ -36,7 +36,7 @@ export default function FilterBar() {
   };
 
   return (
-    <div className="sticky top-[53px] sm:top-[63px] z-30 flex flex-wrap items-center gap-2 sm:gap-4 pb-3 sm:pb-4 mb-2 bg-[var(--color-bg)] pt-3 sm:pt-4 -mt-3 sm:-mt-4 border-b border-[var(--color-border)]">
+    <div data-sticky-chrome className="sticky top-[53px] sm:top-[63px] z-30 flex flex-wrap items-center gap-2 sm:gap-4 pb-3 sm:pb-4 mb-2 bg-[var(--color-bg)] pt-3 sm:pt-4 -mt-3 sm:-mt-4 border-b border-[var(--color-border)]">
       {/* Category pills */}
       <div className="flex flex-wrap gap-1.5">
         {categories.map(({ value, label, color }) => (
