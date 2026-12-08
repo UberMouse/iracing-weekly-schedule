@@ -67,6 +67,20 @@ export function classifyEventType(raceTimeMinutes: number | null, isRepeating: b
   return "endurance";
 }
 
+/**
+ * A week's own cars, when they're worth showing beside its track: the week
+ * names cars and they aren't simply the series-wide list. Covers rotation
+ * series that also move between tracks (e.g. Draft Master), which
+ * `isCarRotation` leaves out because it needs a single track.
+ */
+export function distinctWeekCars(series: Series, week: WeekSchedule): Car[] | undefined {
+  if (!week.cars?.length) return undefined;
+  const seriesIds = new Set(series.cars.map((car) => car.carId));
+  const same =
+    week.cars.length === seriesIds.size && week.cars.every((car) => seriesIds.has(car.carId));
+  return same ? undefined : week.cars;
+}
+
 export function isCarRotation(series: Series): boolean {
   return (
     series.scheduleWeeks.length > 1 &&

@@ -3,7 +3,7 @@ import { useAppStore } from "../../store/useAppStore";
 import AddSeriesModal from "./AddSeriesModal";
 import { findBackToBackLoops, findBackToBacks, formatBackToBackLoop, formatBackToBackMatches } from "./backToBack";
 import TrackMapPopover from "../TrackMapPopover";
-import { isCarRotation } from "../../types";
+import { distinctWeekCars, isCarRotation } from "../../types";
 import type { Category, LicenseClass, WeekSchedule, Series } from "../../types";
 import EventTypeBadge from "../EventTypeBadge";
 
@@ -164,15 +164,22 @@ export default function WeekRow({
                     {weekTrack.cars.map((c) => c.carName).join(" · ")}
                   </div>
                 ) : weekTrack ? (
-                  <div className="text-xs text-[var(--color-text-secondary)] font-mono flex items-center gap-1.5">
-                    <TrackMapPopover week={weekTrack}>
-                      <span className="cursor-default">
-                        {weekTrack.trackName}
-                        {weekTrack.trackConfig ? ` — ${weekTrack.trackConfig}` : ""}
-                      </span>
-                    </TrackMapPopover>
-                    <RainBadge week={weekTrack} />
-                  </div>
+                  <>
+                    <div className="text-xs text-[var(--color-text-secondary)] font-mono flex items-center gap-1.5">
+                      <TrackMapPopover week={weekTrack}>
+                        <span className="cursor-default">
+                          {weekTrack.trackName}
+                          {weekTrack.trackConfig ? ` — ${weekTrack.trackConfig}` : ""}
+                        </span>
+                      </TrackMapPopover>
+                      <RainBadge week={weekTrack} />
+                    </div>
+                    {distinctWeekCars(s, weekTrack) && (
+                      <div className="text-xs text-[var(--color-text-muted)] font-mono">
+                        {distinctWeekCars(s, weekTrack)!.map((c) => c.carName).join(" · ")}
+                      </div>
+                    )}
+                  </>
                 ) : null}
                 {!readOnly && (
                   <div className="absolute top-1.5 right-1.5 flex items-center gap-1 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">

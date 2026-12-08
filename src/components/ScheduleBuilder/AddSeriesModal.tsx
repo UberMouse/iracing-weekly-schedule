@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useAppStore } from "../../store/useAppStore";
-import { isCarRotation } from "../../types";
+import { distinctWeekCars, isCarRotation } from "../../types";
 import type { Series } from "../../types";
 import EventTypeBadge from "../EventTypeBadge";
 
@@ -52,6 +52,11 @@ function SeriesRow({
             )}
           </div>
         ) : null}
+        {weekTrack && !isCarRotation(series) && distinctWeekCars(series, weekTrack) && (
+          <div className="text-xs text-gray-600 font-mono">
+            {distinctWeekCars(series, weekTrack)!.map((c) => c.carName).join(" · ")}
+          </div>
+        )}
       </button>
       {onAddAll && (
         <button

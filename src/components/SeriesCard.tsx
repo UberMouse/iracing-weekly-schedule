@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { isCarRotation } from "../types";
+import { distinctWeekCars, isCarRotation } from "../types";
 import type { Series, Category, LicenseClass, WeekSchedule } from "../types";
 import TrackMapPopover from "./TrackMapPopover";
 import EventTypeBadge from "./EventTypeBadge";
@@ -97,27 +97,40 @@ export default function SeriesCard({ series, isFavorite, onToggleFavorite }: Pro
         </p>
       ) : (
         <p className="text-xs font-mono text-[var(--color-text-secondary)]">
-          {series.cars.map((c) => c.carName).join(" · ")}
+          {/* Every week lists its own cars below, so the full list would only repeat them. */}
+          {series.scheduleWeeks.every((w) => distinctWeekCars(series, w))
+            ? "Cars change each week"
+            : series.cars.map((c) => c.carName).join(" · ")}
         </p>
       )}
       <div className="border-t border-[var(--color-border)] pt-2 mt-1 flex flex-col gap-0.5">
-        {series.scheduleWeeks.map((w) => (
-          <div key={w.weekNumber} className="flex gap-2 text-xs leading-snug items-center">
-            <span className="font-mono text-[var(--color-text-muted)] shrink-0 w-7 text-right">W{w.weekNumber}</span>
-            {carRotation && w.cars ? (
-              <span className="font-mono text-[var(--color-text-secondary)]">
-                {w.cars.map((c) => c.carName).join(" · ")}
-              </span>
-            ) : (
-              <TrackMapPopover week={w}>
-                <span className="font-mono text-[var(--color-text-secondary)] cursor-default">
-                  {w.trackName}{w.trackConfig ? ` — ${w.trackConfig}` : ""}
+        {series.scheduleWeeks.map((w) => {
+          const weekCars = carRotation ? undefined : distinctWeekCars(series, w);
+          return (
+            <div key={w.weekNumber} className="flex gap-2 text-xs leading-snug items-center">
+              <span className="font-mono text-[var(--color-text-muted)] shrink-0 w-7 text-right">W{w.weekNumber}</span>
+              {carRotation && w.cars ? (
+                <span className="font-mono text-[var(--color-text-secondary)]">
+                  {w.cars.map((c) => c.carName).join(" · ")}
                 </span>
-              </TrackMapPopover>
-            )}
-            <RainBadge week={w} />
-          </div>
-        ))}
+              ) : (
+                <span className="flex flex-col">
+                  <TrackMapPopover week={w}>
+                    <span className="font-mono text-[var(--color-text-secondary)] cursor-default">
+                      {w.trackName}{w.trackConfig ? ` — ${w.trackConfig}` : ""}
+                    </span>
+                  </TrackMapPopover>
+                  {weekCars && (
+                    <span data-testid="week-cars" className="font-mono text-[var(--color-text-muted)]">
+                      {weekCars.map((c) => c.carName).join(" · ")}
+                    </span>
+                  )}
+                </span>
+              )}
+              <RainBadge week={w} />
+            </div>
+          );
+        })}
       </div>
     </motion.div>
   );

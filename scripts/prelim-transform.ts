@@ -238,6 +238,12 @@ function resolveCars(
   return cars;
 }
 
+/** Drop repeated cars by id, keeping first-seen order. */
+function uniqueCars(cars: Car[]): Car[] {
+  const seen = new Set<number>();
+  return cars.filter((car) => !seen.has(car.carId) && seen.add(car.carId));
+}
+
 /** "72F/22C, Rain chance 29%, ..." -> 29; "Rain chance None" -> 0. */
 function parseRainChance(conditions: string): number {
   const match = conditions.match(/Rain chance (\d+)\s*%/);
@@ -495,8 +501,10 @@ export function transformPrelimToSeries(input: {
       });
     }
 
+    // A rotation series' header lists no cars ("See race week for cars in use
+    // that week"), so the series-wide list is every car the weeks name.
     const seriesCars = entry.isCarRotation
-      ? []
+      ? uniqueCars(scheduleWeeks.flatMap((week) => week.cars ?? []))
       : resolveCars(entry.carLines.join(" "), carIndex, unresolvedCars);
 
     // The PDF gives a duration only for time-limited races. For lap- and

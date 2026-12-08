@@ -75,6 +75,49 @@ describe("SeriesCard", () => {
     expect(screen.getByText("Porsche Cayman")).toBeInTheDocument();
   });
 
+  it("shows a week's cars under its track when a multi-track series rotates cars", () => {
+    const camaro = { carId: 1, carName: "Camaro ZL1" };
+    const impala = { carId: 2, carName: "Impala COT" };
+    const multiTrackRotation: Series = {
+      ...mockSeries,
+      seriesId: 4,
+      seriesName: "Draft Master",
+      totalWeeks: 2,
+      cars: [camaro, impala],
+      scheduleWeeks: [
+        { weekNumber: 1, seasonWeek: 1, trackId: 100, trackName: "Daytona", rainChance: 0, rainEnabled: false, cars: [camaro] },
+        { weekNumber: 2, seasonWeek: 2, trackId: 101, trackName: "Talladega", rainChance: 0, rainEnabled: false, cars: [camaro, impala] },
+      ],
+    };
+
+    render(<SeriesCard series={multiTrackRotation} isFavorite={false} onToggleFavorite={() => {}} />);
+    expect(screen.getByText("Daytona")).toBeInTheDocument();
+    expect(screen.getByText("Talladega")).toBeInTheDocument();
+    // Week 1 runs a subset, so it lists its car; week 2 runs the full list, so it doesn't repeat it.
+    expect(screen.getAllByTestId("week-cars").map((el) => el.textContent)).toEqual(["Camaro ZL1"]);
+    // Week 2 runs the full list, so the header still names the cars.
+    expect(screen.getByText("Camaro ZL1 · Impala COT")).toBeInTheDocument();
+  });
+
+  it("says the cars change each week when every week lists its own", () => {
+    const camaro = { carId: 1, carName: "Camaro ZL1" };
+    const impala = { carId: 2, carName: "Impala COT" };
+    const alternating: Series = {
+      ...mockSeries,
+      seriesId: 5,
+      totalWeeks: 2,
+      cars: [camaro, impala],
+      scheduleWeeks: [
+        { weekNumber: 1, seasonWeek: 1, trackId: 100, trackName: "Daytona", rainChance: 0, rainEnabled: false, cars: [camaro] },
+        { weekNumber: 2, seasonWeek: 2, trackId: 101, trackName: "Talladega", rainChance: 0, rainEnabled: false, cars: [impala] },
+      ],
+    };
+
+    render(<SeriesCard series={alternating} isFavorite={false} onToggleFavorite={() => {}} />);
+    expect(screen.getByText("Cars change each week")).toBeInTheDocument();
+    expect(screen.getAllByTestId("week-cars")).toHaveLength(2);
+  });
+
   it("shows car names in header and track names per week for normal series", () => {
     const normalSeries: Series = {
       seriesId: 3,

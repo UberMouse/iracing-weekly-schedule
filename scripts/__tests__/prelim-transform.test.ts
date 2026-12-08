@@ -107,6 +107,20 @@ describe("transformPrelimToSeries", () => {
     expect(entry.scheduleWeeks[0].cars).toEqual([{ carId: 2, carName: "Caterham 420R" }]);
   });
 
+  it("lists every week's cars, once each, as a rotation series' cars", () => {
+    const result = run([
+      series({
+        isCarRotation: true,
+        carLines: [],
+        weeks: [
+          week({ detailLines: ["Charlotte Motor Speedway - Oval", "Mini Stock, Caterham 420R", "(2026-09-19 13:45 1x)"] }),
+          week({ weekNumber: 2, startDate: "2026-09-22", detailLines: ["Langley Speedway", "Caterham 420R", "(2026-09-26 13:45 1x)"] }),
+        ],
+      }),
+    ]);
+    expect(result.series[0].cars.map((car) => car.carId)).toEqual([1, 2]);
+  });
+
   it("resolves car names broken by a line-wrapped hyphen", () => {
     const result = run([series({ carLines: ["Cadillac V-", "Series.R GTP"] })]);
     expect(result.series[0].cars).toEqual([{ carId: 3, carName: "Cadillac V-Series.R GTP" }]);
