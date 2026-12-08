@@ -264,6 +264,37 @@ describe("series identity matching", () => {
     );
   });
 
+  it("ignores a sponsor tag the PDF leaves off", () => {
+    const legends: PriorSeries = {
+      seriesId: 32,
+      seriesName: "Legends Cup by Go Motorsports Shop",
+      category: "oval",
+      licenseClass: "C",
+    };
+    const result = run(
+      [series({ seriesName: "Legends Cup - 2027 Season 1", licenseClass: "C" })],
+      [legends],
+    );
+    expect(result.series[0].seriesId).toBe(32);
+  });
+
+  it("keeps the qualifier after a sponsor tag apart", () => {
+    const regional = (seriesId: number, region: string): PriorSeries => ({
+      seriesId,
+      seriesName: `iRacing GT3 Regional Tour by Sensit!- ${region}`,
+      category: "sports_car",
+      licenseClass: "D",
+    });
+    const result = run(
+      [
+        sportsCar("GT3 Regional Tour by SensitHaptics - Europe - 2027 Season 1"),
+        sportsCar("GT3 Regional Tour by SensitHaptics - Americas - 2027 Season 1"),
+      ],
+      [regional(595, "Americas"), regional(596, "Europe")],
+    );
+    expect(result.series.map((s) => s.seriesId)).toEqual([596, 595]);
+  });
+
   it("strips the season suffix from the stored series name", () => {
     const result = run([sportsCar("Clio Cup - 2026 Season 4")], prior);
     expect(result.series[0].seriesName).toBe("Clio Cup");
@@ -325,6 +356,14 @@ describe("buildSeriesIdRemap", () => {
     );
     expect(new Set(Object.values(remap)).size).toBe(Object.keys(remap).length);
     expect(remap).toEqual({ "-1": 399, "-2": 405 });
+  });
+
+  it("maps a synthetic id onto an official name carrying a sponsor tag", () => {
+    const remap = buildSeriesIdRemap(
+      [{ seriesId: -7, seriesName: "Legends Cup", category: "oval", licenseClass: "C" }],
+      [{ seriesId: 32, seriesName: "Legends Cup by Go Motorsports Shop", category: "oval", licenseClass: "C" }],
+    );
+    expect(remap).toEqual({ "-7": 32 });
   });
 
   it("leaves out series whose id was already right", () => {

@@ -89,8 +89,27 @@ export function stripSeasonSuffix(name: string): string {
     .trim();
 }
 
-/** Sørensen–Dice similarity over the two names' token sets. */
+/**
+ * Drop a sponsor tag ("by Go Motorsports Shop", "by Sensit!") up to the next
+ * " - " separator, so a regional or setup qualifier after it survives
+ * ("GT3 Regional Tour by Sensit! - Europe" -> "GT3 Regional Tour - Europe").
+ */
+function stripSponsor(name: string): string {
+  return name.replace(/\bby\b[^-]*/gi, " ").replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Name similarity, ignoring sponsor tags when that scores higher: sponsors come
+ * and go between seasons and the PDF often omits them, and on a short name
+ * ("Legends Cup" vs "Legends Cup by Go Motorsports Shop") the extra tokens
+ * alone would sink an otherwise exact match.
+ */
 function similarity(a: string, b: string): number {
+  return Math.max(diceSimilarity(a, b), diceSimilarity(stripSponsor(a), stripSponsor(b)));
+}
+
+/** Sørensen–Dice similarity over the two names' token sets. */
+function diceSimilarity(a: string, b: string): number {
   const left = new Set(normalizeName(a).split(" ").filter(Boolean));
   const right = new Set(normalizeName(b).split(" ").filter(Boolean));
   if (!left.size || !right.size) return 0;
