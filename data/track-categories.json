@@ -2511,43 +2511,43 @@
   },
   "550": {
     "category": "road",
-    "name": "Charlotte Motor Speedway ",
+    "name": "Charlotte Motor Speedway",
     "config": "Legends Road Course 2025",
     "free": true
   },
   "551": {
     "category": "road",
-    "name": "Charlotte Motor Speedway ",
+    "name": "Charlotte Motor Speedway",
     "config": "Infield Road Course Long",
     "free": true
   },
   "552": {
     "category": "road",
-    "name": "Charlotte Motor Speedway ",
+    "name": "Charlotte Motor Speedway",
     "config": "Infield Road Course",
     "free": true
   },
   "553": {
     "category": "road",
-    "name": "Charlotte Motor Speedway ",
+    "name": "Charlotte Motor Speedway",
     "config": "Roval 2019",
     "free": true
   },
   "554": {
     "category": "road",
-    "name": "Charlotte Motor Speedway ",
+    "name": "Charlotte Motor Speedway",
     "config": "Roval 2025",
     "free": true
   },
   "555": {
     "category": "road",
-    "name": "Charlotte Motor Speedway ",
+    "name": "Charlotte Motor Speedway",
     "config": "Roval No Chicanes",
     "free": true
   },
   "556": {
     "category": "oval",
-    "name": "Charlotte Motor Speedway ",
+    "name": "Charlotte Motor Speedway",
     "config": "Oval",
     "free": true
   },
@@ -2559,7 +2559,7 @@
   },
   "558": {
     "category": "dirt_road",
-    "name": "Charlotte Motor Speedway ",
+    "name": "Charlotte Motor Speedway",
     "config": "Rallyx",
     "free": true
   },
@@ -2803,6 +2803,78 @@
     "category": "road",
     "name": "Road America",
     "config": "Short West",
+    "free": false
+  },
+  "605": {
+    "category": "road",
+    "name": "Circuit des 24 Heures du Mans",
+    "config": "Bugatti Circuit",
+    "free": false
+  },
+  "606": {
+    "category": "road",
+    "name": "Circuit Paul Ricard",
+    "config": "Grand Prix",
+    "free": false
+  },
+  "607": {
+    "category": "road",
+    "name": "Circuit Paul Ricard",
+    "config": "Grand Prix - No Chicane",
+    "free": false
+  },
+  "608": {
+    "category": "road",
+    "name": "Circuit Paul Ricard",
+    "config": "Grand Prix - Short",
+    "free": false
+  },
+  "609": {
+    "category": "road",
+    "name": "Circuit Paul Ricard",
+    "config": "High Speed",
+    "free": false
+  },
+  "610": {
+    "category": "road",
+    "name": "Circuit Paul Ricard",
+    "config": "Moto",
+    "free": false
+  },
+  "611": {
+    "category": "road",
+    "name": "Circuit Paul Ricard",
+    "config": "East",
+    "free": false
+  },
+  "612": {
+    "category": "road",
+    "name": "Circuit Paul Ricard",
+    "config": "East - Full Chicane",
+    "free": false
+  },
+  "613": {
+    "category": "road",
+    "name": "Circuit Paul Ricard",
+    "config": "East - No Chicane",
+    "free": false
+  },
+  "614": {
+    "category": "road",
+    "name": "Circuit Paul Ricard",
+    "config": "West",
+    "free": false
+  },
+  "615": {
+    "category": "road",
+    "name": "Circuit Paul Ricard",
+    "config": "West Short",
+    "free": false
+  },
+  "616": {
+    "category": "oval",
+    "name": "Winchester Speedway",
+    "config": "Oval",
     "free": false
   }
 }
