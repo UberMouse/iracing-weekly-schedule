@@ -1535,7 +1535,76 @@
       "totalWeeks": 12,
       "raceTimeMinutes": 24,
       "isRepeating": true,
-      "cars": [],
+      "cars": [
+        {
+          "carId": 139,
+          "carName": "NASCAR Cup Series Next Gen Chevrolet Camaro ZL1"
+        },
+        {
+          "carId": 140,
+          "carName": "NASCAR Cup Series Next Gen Ford Mustang"
+        },
+        {
+          "carId": 141,
+          "carName": "NASCAR Cup Series Next Gen Toyota Camry"
+        },
+        {
+          "carId": 22,
+          "carName": "[Legacy] NASCAR Cup Chevrolet Impala COT - 2009"
+        },
+        {
+          "carId": 36,
+          "carName": "Street Stock - Panther C1"
+        },
+        {
+          "carId": 186,
+          "carName": "Street Stock - Casino M2"
+        },
+        {
+          "carId": 187,
+          "carName": "Street Stock - Eagle T3"
+        },
+        {
+          "carId": 111,
+          "carName": "NASCAR Truck Chevrolet Silverado"
+        },
+        {
+          "carId": 123,
+          "carName": "NASCAR Truck Ford F150"
+        },
+        {
+          "carId": 155,
+          "carName": "NASCAR Truck Toyota Tundra TRD Pro"
+        },
+        {
+          "carId": 211,
+          "carName": "NASCAR Truck RAM"
+        },
+        {
+          "carId": 201,
+          "carName": "Gen 4 Chevrolet Monte Carlo - 2003"
+        },
+        {
+          "carId": 202,
+          "carName": "Gen 4 Ford Taurus - 2003"
+        },
+        {
+          "carId": 124,
+          "carName": "NASCAR Legends Chevrolet Monte Carlo - 1987"
+        },
+        {
+          "carId": 125,
+          "carName": "NASCAR Legends Ford Thunderbird - 1987"
+        },
+        {
+          "carId": 154,
+          "carName": "NASCAR Legends Buick LeSabre - 1987"
+        },
+        {
+          "carId": 175,
+          "carName": "NASCAR Legends Pontiac Grand Prix - 1987"
+        }
+      ],
       "scheduleWeeks": [
         {
           "weekNumber": 1,
@@ -18670,7 +18739,136 @@
       "totalWeeks": 12,
       "raceTimeMinutes": 31,
       "isRepeating": true,
-      "cars": [],
+      "cars": [
+        {
+          "carId": 149,
+          "carName": "Radical SR10"
+        },
+        {
+          "carId": 36,
+          "carName": "Street Stock - Panther C1"
+        },
+        {
+          "carId": 186,
+          "carName": "Street Stock - Casino M2"
+        },
+        {
+          "carId": 187,
+          "carName": "Street Stock - Eagle T3"
+        },
+        {
+          "carId": 132,
+          "carName": "BMW M4 GT3 EVO"
+        },
+        {
+          "carId": 156,
+          "carName": "Mercedes-AMG GT3 2020"
+        },
+        {
+          "carId": 169,
+          "carName": "Porsche 911 GT3 R (992)"
+        },
+        {
+          "carId": 173,
+          "carName": "Ferrari 296 GT3"
+        },
+        {
+          "carId": 176,
+          "carName": "Audi R8 LMS EVO II GT3"
+        },
+        {
+          "carId": 184,
+          "carName": "Chevrolet Corvette Z06 GT3.R"
+        },
+        {
+          "carId": 185,
+          "carName": "Ford Mustang GT3"
+        },
+        {
+          "carId": 188,
+          "carName": "McLaren 720S GT3 EVO"
+        },
+        {
+          "carId": 194,
+          "carName": "Acura NSX GT3 EVO 22"
+        },
+        {
+          "carId": 206,
+          "carName": "Aston Martin Vantage GT3 EVO"
+        },
+        {
+          "carId": 220,
+          "carName": "Lamborghini Temerario GT3"
+        },
+        {
+          "carId": 146,
+          "carName": "Hyundai Elantra N TCR"
+        },
+        {
+          "carId": 147,
+          "carName": "Honda Civic Type R TCR"
+        },
+        {
+          "carId": 153,
+          "carName": "Hyundai Veloster N TCR"
+        },
+        {
+          "carId": 210,
+          "carName": "Audi RS3 LMS Gen2 TCR"
+        },
+        {
+          "carId": 76,
+          "carName": "Audi 90 GTO"
+        },
+        {
+          "carId": 217,
+          "carName": "Caterham Academy"
+        },
+        {
+          "carId": 106,
+          "carName": "Dallara F3"
+        },
+        {
+          "carId": 67,
+          "carName": "Global Mazda MX-5 Cup"
+        },
+        {
+          "carId": 163,
+          "carName": "Ray FF1600"
+        },
+        {
+          "carId": 41,
+          "carName": "Cadillac CTS-V Racecar"
+        },
+        {
+          "carId": 119,
+          "carName": "Porsche 718 Cayman GT4 Clubsport MR"
+        },
+        {
+          "carId": 135,
+          "carName": "McLaren 570S GT4"
+        },
+        {
+          "carId": 150,
+          "carName": "Aston Martin Vantage GT4"
+        },
+        {
+          "carId": 157,
+          "carName": "Mercedes-AMG GT4"
+        },
+        {
+          "carId": 189,
+          "carName": "BMW M4 G82 GT4 Evo"
+        },
+        {
+          "carId": 204,
+          "carName": "Ford Mustang GT4"
+        },
+        {
+          "carId": 165,
+          "carName": "Ligier JS P320"
+        }
+      ],
       "scheduleWeeks": [
         {
           "weekNumber": 1,
@@ -36614,7 +36812,16 @@
       "totalWeeks": 12,
       "raceTimeMinutes": 41,
       "isRepeating": true,
-      "cars": [],
+      "cars": [
+        {
+          "carId": 182,
+          "carName": "Dirt Outlaw Micro Sprint Car - Winged"
+        },
+        {
+          "carId": 183,
+          "carName": "Dirt Outlaw Micro Sprint Car - Non-Winged"
+        }
+      ],
       "scheduleWeeks": [
         {
           "weekNumber": 1,
